@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salsa de Semillas de Girasol de D'lichos: sin freír y sin sal añadida, con aceite de oliva extra virgen prensado en frío.">
+  <title>Salsa de Semillas de Girasol | D'lichos</title>
+
+  <style>
+    /* Colores (los puse aquí arriba para cambiarlos fácil) */
+    :root {
+      --verde: #5b6b2f;
+      --verde-oscuro: #3f4a20;
+      --dorado: #e0a82e;
+      --crema: #fbf7ea;
+      --texto: #33291a;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--texto);
+      background-color: var(--crema);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Para que el contenido no se estire tanto en pantallas grandes */
+    .contenedor {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Enlace para saltar al contenido (accesibilidad) */
+    .saltar {
+      position: absolute;
+      left: -999px;
+      background: var(--dorado);
+      color: var(--texto);
+      padding: 0.5rem 1rem;
+    }
+
+    .saltar:focus {
+      left: 0;
+      top: 0;
+    }
+
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus,
+    video:focus {
+      outline: 3px solid var(--dorado);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background-color: var(--blanco);
+      border-bottom: 4px solid var(--dorado);
+    }
+
+    .barra {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 0;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--verde-oscuro);
+    }
+
+    .marca img {
+      height: 50px;
+      width: auto;
+    }
+
+    .marca h1 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    nav a {
+      color: var(--verde-oscuro);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-bottom-color: var(--dorado);
+    }
+
+    /* ---------- Secciones en general ---------- */
+    main section {
+      padding: 2.5rem 0;
+    }
+
+    h2 {
+      color: var(--verde-oscuro);
+      font-size: 1.6rem;
+      margin-top: 0;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background-color: var(--dorado);
+      color: var(--texto);
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      margin: 0 0 0.5rem 0;
+    }
+
+    /* ---------- Presentación ---------- */
+    .presentacion {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .presentacion figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .presentacion figcaption {
+      font-size: 0.85rem;
+      color: var(--verde);
+    }
+
+    /* ---------- Formulario ---------- */
+    #contacto {
+      background-color: var(--blanco);
+    }
+
+    form {
+      max-width: 600px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid var(--verde);
+      border-radius: 6px;
+    }
+
+    /* Se pone rojo solo si el usuario ya escribió algo mal */
+    input:not(:placeholder-shown):invalid,
+    textarea:not(:placeholder-shown):invalid {
+      border-color: #b3261e;
+    }
+
+    .ayuda {
+      font-size: 0.85rem;
+      color: #5a5040;
+      margin: 0.25rem 0 0 0;
+    }
+
+    button {
+      margin-top: 1.25rem;
+      background-color: var(--verde);
+      color: var(--blanco);
+      border: none;
+      padding: 0.75rem 1.75rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--verde-oscuro);
+    }
+
+    /* ---------- Tabla ---------- */
+    .tabla-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      background-color: var(--blanco);
+    }
+
+    caption {
+      text-align: left;
+      font-weight: bold;
+      padding-bottom: 0.5rem;
+    }
+
+    th,
+    td {
+      border: 1px solid #d8d0b8;
+      padding: 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background-color: var(--verde);
+      color: var(--blanco);
+    }
+
+    tbody th {
+      background-color: #f1ebd3;
+    }
+
+    /* ---------- Video ---------- */
+    #video {
+      background-color: var(--blanco);
+      text-align: center;
+    }
+
+    /* El video es vertical (480 x 848), por eso limito el ancho */
+    .video-caja {
+      max-width: 320px;
+      margin: 1rem auto 0 auto;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 480 / 848;
+      background-color: #000;
+      border-radius: 8px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background-color: var(--verde-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    footer a {
+      color: var(--dorado);
+      font-weight: bold;
+    }
+
+    footer p {
+      margin: 0.25rem 0;
+    }
+
+    /* ---------- Pantallas medianas y grandes ---------- */
+    @media (min-width: 700px) {
+      .barra {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .presentacion {
+        flex-direction: row;
+      }
+
+      .presentacion figure,
+      .presentacion .texto {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <div class="contenedor barra">
+      <a class="marca" href="#inicio">
+        <img src="https://dlichos.com/assets/marca/logo.png" alt="Logotipo de D'lichos">
+        <h1>Salsa de Semillas de Girasol</h1>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#informacion">Comparativa</a></li>
+          <li><a href="#video">Video</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- Sección de presentación -->
+    <section id="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor presentacion">
+        <figure>
+          <img src="https://dlichos.com/assets/productos/salsa-girasol-flotante.png"
+               alt="Frasco de Salsa de Semillas de Girasol D'lichos"
+               width="450">
+          <figcaption>Salsa de Semillas de Girasol · D'lichos</figcaption>
+        </figure>
+
+        <div class="texto">
+          <p class="etiqueta">Producto estrella</p>
+          <h2 id="titulo-inicio">Una salsa que no lleva fritura</h2>
+          <p>
+            Esta salsa está hecha con semillas de girasol, semillas de calabaza, almendra
+            y arándanos deshidratados, todo mezclado con aceite de oliva extra virgen
+            prensado en frío. No se fríen los ingredientes y no lleva sal añadida, así se
+            conserva mejor el sabor y lo bueno de cada semilla.
+          </p>
+          <p>
+            Es una opción diferente a la salsa macha de siempre: se siente más fresca,
+            más aromática y tostada. Recuerda guardarla en el refrigerador.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <h2 id="titulo-contacto">Contáctanos</h2>
+        <p>¿Tienes dudas sobre la salsa o quieres hacer un pedido? Escríbenos. Los campos con * son obligatorios.</p>
+
+        <form action="#" method="post">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre"
+                 required minlength="3" maxlength="60"
+                 pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{3,60}"
+                 title="Solo letras y espacios, mínimo 3 caracteres"
+                 autocomplete="name" placeholder="Tu nombre">
+
+          <label for="correo">Correo electrónico *</label>
+          <input type="email" id="correo" name="correo"
+                 required maxlength="80"
+                 autocomplete="email" placeholder="correo@ejemplo.com">
+
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" name="mensaje" rows="5"
+                    required minlength="10" maxlength="500"
+                    aria-describedby="ayuda-mensaje"
+                    placeholder="Escribe tu mensaje aquí"></textarea>
+          <p class="ayuda" id="ayuda-mensaje">Mínimo 10 caracteres y máximo 500.</p>
+
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tabla de información -->
+    <section id="informacion" aria-labelledby="titulo-info">
+      <div class="contenedor">
+        <h2 id="titulo-info">Comparativa con la salsa macha tradicional</h2>
+        <p>
+          Esta tabla muestra algunas diferencias entre nuestra salsa y una salsa macha
+          tradicional (hecha con aceite de canola refinado, ingredientes fritos y sal).
+        </p>
+
+        <div class="tabla-scroll">
+          <table>
+            <caption>Diferencias entre las dos salsas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aspecto</th>
+                <th scope="col">Salsa de semillas D'lichos</th>
+                <th scope="col">Salsa macha tradicional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Aceite</th>
+                <td>Oliva extra virgen prensado en frío</td>
+                <td>Canola refinado</td>
+              </tr>
+              <tr>
+                <th scope="row">Fritura</th>
+                <td>Sin freír</td>
+                <td>Ingredientes fritos</td>
+              </tr>
+              <tr>
+                <th scope="row">Antioxidantes</th>
+                <td>Conserva polifenoles y vitamina E</td>
+                <td>Menos antioxidantes naturales</td>
+              </tr>
+              <tr>
+                <th scope="row">Sodio</th>
+                <td>Sin sal añadida</td>
+                <td>Mayor contenido de sodio</td>
+              </tr>
+              <tr>
+                <th scope="row">Vitaminas sensibles al calor</th>
+                <td>Mejor conservación</td>
+                <td>Se pierde parte de la vitamina E</td>
+              </tr>
+              <tr>
+                <th scope="row">Vida útil</th>
+                <td>Menor si no se refrigera</td>
+                <td>Generalmente mayor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección multimedia -->
+    <section id="video" aria-labelledby="titulo-video">
+      <div class="contenedor">
+        <h2 id="titulo-video">Mira el video</h2>
+
+        <div class="video-caja">
+          <video controls preload="metadata" width="480" height="848">
+            <source src="Video_Embed.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>Síguenos en nuestras redes:</p>
+      <ul>
+        <li><a href="https://www.instagram.com/dlichos/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://m.facebook.com/Dlichos.natural/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <p>&copy; 2026 Isabel Mendoza Quintana. Todos los derechos reservados.</p>
+      <p>Contenido e imágenes tomados de <a href="https://dlichos.com" target="_blank" rel="noopener">dlichos.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
